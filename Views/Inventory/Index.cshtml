@@ -1,0 +1,45 @@
+﻿@model IEnumerable<InventoryManagement.Dto.InventoryItemDto>
+
+@{
+    ViewData["Title"] = "Inventory List";
+}
+
+<h2>Inventory List</h2>
+
+<p>
+    <a class="btn btn-primary" href="/Inventory/Create">Add New Item</a> |
+    <a class="btn btn-secondary" href="/Account/Logout">Logout</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Quantity</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Inventory/Edit/@item.Id">Edit</a>
+                        <a href="/Inventory/Delete/@item.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">No items found</td>
+            </tr>
+        }
+    </tbody>
+</table>
+`
